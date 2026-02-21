@@ -1,0 +1,361 @@
+@import "tailwindcss";
+
+@theme {
+  --color-solo-bg: #0B0F19;
+  --color-solo-primary: #00EAFF;
+  --color-solo-danger: #FF003C;
+  --color-light-bg: #F0F4F8;
+  --color-light-panel: #FFFFFF;
+  --color-light-text: #1A1C22;
+
+  --font-cinzel: Cinzel, serif;
+  --font-orbitron: Orbitron, sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-solo-bg);
+    color: white;
+    font-family: var(--font-orbitron), sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: var(--color-solo-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: color-mix(in srgb, var(--color-solo-primary) 30%, transparent);
+  border-radius: 9999px;
+  transition: background-color 0.15s;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in srgb, var(--color-solo-primary) 60%, transparent);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+
+  70% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes glitch {
+  0% {
+    transform: translate(0);
+  }
+
+  20% {
+    transform: translate(-2px, 2px);
+  }
+
+  40% {
+    transform: translate(-2px, -2px);
+  }
+
+  60% {
+    transform: translate(2px, 2px);
+  }
+
+  80% {
+    transform: translate(2px, -2px);
+  }
+
+  100% {
+    transform: translate(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes typing {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.animate-bounce-in {
+  animation: bounceIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.animate-glitch {
+  animation: glitch 0.3s infinite;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.4s ease-out forwards;
+}
+
+.animate-typing {
+  overflow: hidden;
+  white-space: nowrap;
+  animation: typing 2s steps(40, end);
+}
+
+.text-glow {
+  text-shadow: 0 0 10px rgba(0, 234, 255, 0.5), 0 0 20px rgba(0, 234, 255, 0.3);
+}
+
+.scanline-overlay::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(to bottom, rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+  background-size: 100% 4px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Stable CSS Noise Pattern */
+.solo-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Solo Grid Pattern */
+.solo-grid {
+  background-image: linear-gradient(rgba(0, 234, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 234, 255, 0.05) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* New Polish Animations */
+@keyframes shake {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: translateX(-5px);
+  }
+
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes damageFloat {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-30px) scale(1.5);
+  }
+}
+
+@keyframes gateOpen {
+  0% {
+    transform: scale(0.1) rotate(0deg);
+    opacity: 0;
+    filter: blur(10px);
+  }
+
+  50% {
+    transform: scale(1.2) rotate(180deg);
+    opacity: 1;
+    filter: blur(0px);
+  }
+
+  100% {
+    transform: scale(1) rotate(360deg);
+    opacity: 1;
+  }
+}
+
+@keyframes shadowArise {
+  0% {
+    transform: translateY(50px);
+    opacity: 0;
+    filter: brightness(0);
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+    filter: brightness(1);
+  }
+}
+
+.animate-shake {
+  animation: shake 0.5s cubic-bezier(.36, .07, .19, .97) both;
+}
+
+.animate-damage {
+  animation: damageFloat 1s ease-out forwards;
+}
+
+.animate-gate-open {
+  animation: gateOpen 2s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards;
+}
+
+.animate-shadow-arise {
+  animation: shadowArise 1.5s ease-out forwards;
+}
+
+/* Light Mode Overrides */
+.light-mode {
+  background-color: var(--color-light-bg) !important;
+  color: var(--color-light-text) !important;
+}
+
+.light-mode .glass-panel,
+.light-mode .bg-solo-bg\/50,
+.light-mode .bg-black\/40 {
+  background-color: var(--color-light-panel) !important;
+  color: var(--color-light-text) !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1) !important;
+}
+
+.light-mode h1,
+.light-mode h2,
+.light-mode h3,
+.light-mode p,
+.light-mode span:not(.text-solo-primary) {
+  color: var(--color-light-text) !important;
+}
+
+.light-mode .solo-input {
+  background-color: #F8FAFC !important;
+  border-color: #CBD5E1 !important;
+  color: var(--color-light-text) !important;
+}
+
+/* Background Animations */
+@keyframes gridDrift {
+  0% {
+    transform: translateY(0);
+  }
+
+  100% {
+    transform: translateY(80px);
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(20px, 15px);
+  }
+}
+
+.animate-grid-drift {
+  animation: gridDrift 10s linear infinite;
+}
+
+.animate-float-slow {
+  animation: float 15s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float 18s ease-in-out infinite reverse;
+}
+
+/* Imperial UI Elements */
+.solo-btn-primary {
+  @apply bg-solo-primary/10 border border-solo-primary text-solo-primary font-bold transition-all hover:bg-solo-primary hover:text-black;
+  box-shadow: 0 0 15px rgba(0, 234, 255, 0.1);
+}
+
+.solo-btn-primary:hover {
+  box-shadow: 0 0 30px rgba(0, 234, 255, 0.4);
+}
+
+.solo-btn-outline {
+  @apply bg-transparent border border-gray-800 text-gray-500 font-bold transition-all hover:border-solo-primary hover:text-white;
+}
+
+.solo-input {
+  @apply bg-black/40 border border-white/10 rounded px-4 py-3 transition-all;
+}
+
+.solo-input:focus {
+  @apply border-solo-primary outline-none;
+  box-shadow: 0 0 15px rgba(0, 234, 255, 0.1);
+}
+
+.drop-shadow-glow {
+  filter: drop-shadow(0 0 10px rgba(0, 234, 255, 0.5));
+}
+
+/* Custom Utilities */
+.text-outline {
+  text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+}
